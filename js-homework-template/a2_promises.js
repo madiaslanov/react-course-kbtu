@@ -5,9 +5,7 @@ function getUserCB(id, cb) {
 function getOrdersCB(userId, cb) {
     setTimeout(() => {
         const chance = Math.random();
-        // ~30% empty orders to drive the business-rule error
         if (chance < 0.3) return cb(null, []);
-        // ~10% real error to prove error propagation still works
         if (chance < 0.4) return cb(new Error("DB failure"));
         cb(null, ["o1", "o2"]);
     }, 250);
@@ -17,6 +15,15 @@ function getRecsCB(userId, cb) {
     setTimeout(() => cb(null, ["r1", "r2", "r3"]), 180);
 }
 
+//
+// function promisify(fn) {
+//     return function (...args) {
+//         return new Promise((resolve, reject) => {
+//             fn(...args, (err, data) => err ? reject(err) : resolve(data));
+//         });
+//     };
+// }
+//
 
 function promisify(fn) {
     return function (...args) {
@@ -26,17 +33,10 @@ function promisify(fn) {
     };
 }
 
-
 const getUserP   = promisify(getUserCB);
 const getOrdersP = promisify(getOrdersCB);
 const getRecsP   = promisify(getRecsCB);
 
-/* ──────────────────────────────────────────────────────────────────────────
-   - After fetching user and orders, INSERT a step that rejects with
-     new Error("No orders") if orders.length === 0.
-   - Catch all errors ONCE at the end (one .catch).
-   - Always log "Done (sequential)" in a .finally().
-────────────────────────────────────────────────────────────────────────── */
 function runSequential() {
     console.log("— SEQUENTIAL —");
     let currentUser;

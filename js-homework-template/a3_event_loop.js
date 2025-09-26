@@ -38,21 +38,25 @@ function runA3(){
         log("6 timeout");
     }, 0);
 
+    // Promise.resolve().then(() => {
+    //     log("3 microtask: promise.then");
+    //     queueMicrotask(() => {
+    //         log("5 microtask: nested");
+    //     });
+    // });
+    // //
+
     Promise.resolve().then(() => {
         log("3 microtask: promise.then");
         queueMicrotask(() => {
             log("5 microtask: nested");
         });
     });
-
     queueMicrotask(() => {
         log("4 microtask: queueMicrotask");
     });
 
     log("2 sync end");
-    // ─────────────────────────────────────────────────────────────
-
-    // Tiny checker (non-blocking)
     setTimeout(() => {
         const pass = EXPECTED.length === seen.length && EXPECTED.every((v, i) => v === seen[i]);
         console.log("---");
@@ -64,5 +68,5 @@ function runA3(){
     }, 1);
 }
 
-// Expose for HTML button
+//something
 window.runA3 = runA3;
