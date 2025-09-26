@@ -7,6 +7,7 @@ function runA1() {
     Shape.prototype.getArea = function () { return 0; };
     Shape.prototype.describe = function () { return "Shape"; };
 
+
     // 2) Rectangle
     // TODO(a): Make Rectangle a constructor that calls the parent (Shape) and
     //          stores width/height on the instance.
@@ -29,9 +30,10 @@ function runA1() {
     // TODO(d): Override describe() on Rectangle.prototype. Call the parent
     //          describe via Shape.prototype.describe.call(this) and append
     //          " Rectangle WxH".
-    Rectangle.prototype.describe = function(){
-        return Shape.prototype.describe.call(this) `${Rectangle.width} + ${Rectangle.height}`;
-    };
+    Rectangle.prototype.describe = function () {
+        const base = Shape.prototype.describe.call(this);
+        return `${base} Rectangle ${this.width}x${this.height}`;
+    }
 
     // 3) Square
     // TODO(e): Square(side) should call Rectangle with width=height=side.
@@ -44,10 +46,12 @@ function runA1() {
     Square.prototype = Object.create(Rectangle.prototype);
     Square.prototype.constructor = Square;
 
+
     // TODO(g): Override describe() on Square.prototype. Call the parent
     //          (Rectangle) describe and append " Square side=S".
-    Square.prototype.describe = function(){
-        return Rectangle.prototype.describe.call(this);
+    Square.prototype.describe = function () {
+        const base = Rectangle.prototype.describe.call(this);
+        return `${base} Square side=${this.width}`;
     };
 
     // ─────────────────────────────────────────────────────────────────────
@@ -56,6 +60,9 @@ function runA1() {
         const r1 = new Rectangle(3, 4);
         const r2 = new Rectangle(5, 6);
         const sq = new Square(4);
+        const shapeRec = new Shape()
+        console.log(shapeRec.describe());
+        console.log(r2.describe());
 
         console.log("r1 area =", r1.getArea(), "(expect 12)");
         console.log("r2 area =", r2.getArea(), "(expect 30)");
